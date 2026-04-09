@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rooms - Downtown Hotel</title>
+<link rel="stylesheet" href="./rooms.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">Downtown Hotel</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="rooms.html">Rooms</a>
+    <a href="booking.html">Book Now</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="rooms-preview">
+  <h2>Our Rooms</h2>
+
+  <!-- Deluxe Room -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/duluxe1.jpeg" alt="Deluxe Room 1" class="pay-room" data-room="Deluxe Room" data-price="45000" />
+        <img src="./images/duluxe2.jpeg" alt="Deluxe Room 2" class="pay-room" data-room="Deluxe Room" data-price="45000" />
+        <img src="./images/duluxe3.jpeg" alt="Deluxe Room 3" class="pay-room" data-room="Deluxe Room" data-price="45000" />
+        <img src="./images/duluxe4.jpeg" alt="Deluxe Room 4" class="pay-room" data-room="Deluxe Room" data-price="45000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Deluxe Room</h3>
+    <p>₦45,000 / night</p>
+  </div>
+
+  <!-- Executive Suite -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/executive01.jpeg" alt="Executive Suite 1" class="pay-room" data-room="Executive Suite" data-price="70000" />
+        <img src="./images/executive02.jpeg" alt="Executive Suite 2" class="pay-room" data-room="Executive Suite" data-price="70000" />
+        <img src="./images/executive03.jpeg" alt="Executive Suite 3" class="pay-room" data-room="Executive Suite" data-price="70000" />
+        <img src="./images/executive04.jpeg" alt="Executive Suite 4" class="pay-room" data-room="Executive Suite" data-price="70000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Premium Suite</h3>
+    <p>₦70,000 / night</p>
+  </div>
+
+  <!-- Executive Suite (120k) -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/presidential 1.jpeg" alt="Executive Suite 1" class="pay-room" data-room="Executive Suite" data-price="120000" />
+        <img src="./images/presidential 2.jpeg" alt="Executive Suite 2" class="pay-room" data-room="Executive Suite" data-price="120000" />
+        <img src="./images/presidential 3.jpeg" alt="Executive Suite 3" class="pay-room" data-room="Executive Suite" data-price="120000" />
+        <img src="./images/presidential 4.jpeg" alt="Executive Suite 4" class="pay-room" data-room="Executive Suite" data-price="120000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Executive Suite</h3>
+    <p>₦120,000 / night</p>
+  </div>
+
+  <!-- Presidential Suite -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/presidential 1.jpeg" alt="Presidential Suite 1" class="pay-room" data-room="Presidential Suite" data-price="150000" />
+        <img src="./images/presidential 2.jpeg" alt="Presidential Suite 2" class="pay-room" data-room="Presidential Suite" data-price="150000" />
+        <img src="./images/presidential 3.jpeg" alt="Presidential Suite 3" class="pay-room" data-room="Presidential Suite" data-price="150000" />
+        <img src="./images/presidential 4.jpeg" alt="Presidential Suite 4" class="pay-room" data-room="Presidential Suite" data-price="150000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Presidential Suite</h3>
+    <p>₦150,000 / night</p>
+  </div>
+
+  <!-- Standard Suite -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/presidential 1.jpeg" alt="Standard Suite 1" class="pay-room" data-room="Standard Suite" data-price="220000" />
+        <img src="./images/presidential 2.jpeg" alt="Standard Suite 2" class="pay-room" data-room="Standard Suite" data-price="220000" />
+        <img src="./images/presidential 3.jpeg" alt="Standard Suite 3" class="pay-room" data-room="Standard Suite" data-price="220000" />
+        <img src="./images/presidential 4.jpeg" alt="Standard Suite 4" class="pay-room" data-room="Standard Suite" data-price="220000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Standard Suite</h3>
+    <p>₦220,000 / night</p>
+  </div>
+</section>
+
+<!-- Paystack Script -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+document.querySelectorAll('.pay-room').forEach(img => {
+  img.addEventListener('click', function() {
+    const roomName = img.dataset.room;
+    const roomPrice = img.dataset.price;
+
+    const email = prompt("Enter your email for payment"); 
+    if (!email) return alert("Email is required to proceed");
+
+    const handler = PaystackPop.setup({
+      key: 'pk_test_34539aa02f7fc887cb631dd3b6a701ea9d86079e',
+      email: email,
+      amount: roomPrice * 100,
+      currency: "NGN",
+      metadata: {
+        custom_fields: [
+          { display_name: "Room Selected", variable_name: "room_name", value: roomName },
+          { display_name: "Email", variable_name: "email", value: email }
+        ]
+      },
+      callback: function(response) {
+        alert("Payment successful! Ref: " + response.reference + " for " + roomName);
+        window.location.href = "success.html"; // optional
+      },
+      onClose: function() {
+        alert("Payment cancelled");
+      }
+    });
+
+    handler.openIframe();
+  });
+});
+</script>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

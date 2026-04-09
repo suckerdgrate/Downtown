@@ -1,0 +1,71 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+
+body {
+  background: #f8f8f8;
+  color: #333;
+}
+
+/* Header */
+header {
+  background: #004aad;
+  color: #fff;
+  padding: 20px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Contact Section */
+.contact {
+  max-width: 500px;
+  margin: 50px auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.contact h1 {
+  margin-bottom: 20px;
+  color: #004aad;
+}
+
+.contact p {
+  font-size: 16px;
+  margin: 10px 0;
+}
+
+.contact p a {
+  color: #004aad;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contact p a:hover {
+  text-decoration: underline;
+}
+
+/* WhatsApp Button */
+.contact .btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #25D366;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.contact .btn:hover {
+  background: #1ebe57;
+  transform: scale(1.05);
+}

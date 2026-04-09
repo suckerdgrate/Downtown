@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Now - Downtown Hotel</title>
+<link rel="stylesheet" href="./booking.css">
+</head>
+
+<body class="booking">
+
+<header>
+  <div class="logo">Downtown Hotel</div>
+</header>
+
+<section class="booking">
+  <h1>Book Your Stay</h1>
+  <p>Call us directly: <a href="tel:+2348012345678">+2347073502021</a></p>
+
+  <form id="bookingForm">
+    <input type="text" name="name" id="name" placeholder="Full Name" required>
+    <input type="email" name="email" id="email" placeholder="Email" required>
+    <input type="tel" name="phone" id="phone" placeholder="Phone Number" required pattern="[0-9]{10}" title="Enter 10 digit phone number">
+
+    <label>Check-in</label>
+    <input type="date" name="checkin" id="checkin" required>
+
+    <label>Check-out</label>
+    <input type="date" name="checkout" id="checkout" required>
+
+    <select name="room" id="room" required>
+      <option value="">Select Room</option>
+      <option value="45000">Deluxe Room - ₦45,000</option>
+      <option value="70000">Executive Suite - ₦70,000</option>
+      <option value="120000">Presidential Suite - ₦120,000</option>
+      <option value="150000">Standard Room - ₦150,000</option>
+    </select>
+
+    <button type="submit">Pay & Confirm Booking</button>
+  </form>
+</section>
+<!-- Booking & Payment Modal -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="modalRoomName">Book Room</h2>
+    <form id="paymentForm">
+      <label>Email:</label>
+      <input type="email" id="modalEmail" placeholder="Enter your email" required>
+      
+      <label>Check-in:</label>
+      <input type="date" id="modalCheckin" required>
+      
+      <label>Check-out:</label>
+      <input type="date" id="modalCheckout" required>
+      
+      <label>Nights:</label>
+      <input type="number" id="modalNights" value="1" min="1" readonly>
+      
+      <label>Total Price (₦):</label>
+      <input type="text" id="modalTotalPrice" value="0" readonly>
+      
+      <button type="submit">Pay Now</button>
+    </form>
+  </div>
+</div>
+
+
+
+<!-- Paystack Script -->
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<script>
+// Inline JavaScript for Paystack payment
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const phone = document.getElementById('phone').value;
+  const roomPrice = document.getElementById('room').value;
+
+  if (!email || !roomPrice) {
+    alert("Please enter your email and select a room");
+    return;
+  }
+
+  const handler = PaystackPop.setup({
+    key: 'pk_test_34539aa02f7fc887cb631dd3b6a701ea9d86079e', // your public key
+    email: email,
+    amount: roomPrice * 100, // Paystack uses kobo
+    currency: "NGN",
+    metadata: {
+      custom_fields: [
+        { display_name: "Full Name", variable_name: "full_name", value: name },
+        { display_name: "Phone Number", variable_name: "phone", value: phone }
+      ]
+    },
+    callback: function(response) {
+      alert("Payment successful! Reference: " + response.reference);
+      window.location.href = "success.html"; // optional success page
+    },
+    onClose: function() {
+      alert("Payment cancelled");
+    }
+  });
+
+  handler.openIframe();
+});
+</script>
+
+
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Downtown Hotel</title>
+    <link rel="stylesheet" href="./CSS/style.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">Downtown Hotel</div>
+
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+      <nav id="nav">
+        <a href="index.html">Home</a>
+        <a href="rooms.html">Rooms</a>
+        <a href="booking.html">Book Now</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Welcome to Downtown Hotel</h1>
+      <p>Luxury & Comfort in the Heart of the City</p>
+      <a href="booking.html" class="btn">Book Now</a>
+    </section>
+
+    <section class="about">
+      <div class="about-container">
+        <div class="about-text">
+          <h2>About Downtown Hotel</h2>
+          <p>
+            Downtown Hotel offers world-class hospitality with modern rooms,
+            premium services, and an unforgettable experience. Relax in our
+            luxurious lounges, enjoy gourmet dining, and make your stay truly
+            memorable.
+          </p>
+          <a href="booking.html" class="btn">Book Your Stay</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="rooms-preview">
+  <h2>Our Rooms</h2>
+
+  <!-- Deluxe Room -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/duluxe1.jpeg" alt="Deluxe Room 1" class="pay-room" data-room="Deluxe Room" data-price="45000" />
+        <img src="./images/duluxe2.jpeg" alt="Deluxe Room 2" class="pay-room" data-room="Deluxe Room" data-price="45000" />
+        <img src="./images/duluxe3.jpeg" alt="Deluxe Room 3" class="pay-room" data-room="Deluxe Room" data-price="45000" />
+        <img src="./images/duluxe4.jpeg" alt="Deluxe Room 4" class="pay-room" data-room="Deluxe Room" data-price="45000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Deluxe Room</h3>
+    <p>₦45,000 / night</p>
+  </div>
+
+  <!-- Executive Suite -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/executive01.jpeg" alt="Executive Suite 1" class="pay-room" data-room="Executive Suite" data-price="70000" />
+        <img src="./images/executive02.jpeg" alt="Executive Suite 2" class="pay-room" data-room="Executive Suite" data-price="70000" />
+        <img src="./images/executive03.jpeg" alt="Executive Suite 3" class="pay-room" data-room="Executive Suite" data-price="70000" />
+        <img src="./images/executive04.jpeg" alt="Executive Suite 4" class="pay-room" data-room="Executive Suite" data-price="70000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Premium Suite</h3>
+    <p>₦70,000 / night</p>
+  </div>
+
+  <!-- Executive Suite (120k) -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/presidential 1.jpeg" alt="Executive Suite 1" class="pay-room" data-room="Executive Suite" data-price="120000" />
+        <img src="./images/presidential 2.jpeg" alt="Executive Suite 2" class="pay-room" data-room="Executive Suite" data-price="120000" />
+        <img src="./images/presidential 3.jpeg" alt="Executive Suite 3" class="pay-room" data-room="Executive Suite" data-price="120000" />
+        <img src="./images/presidential 4.jpeg" alt="Executive Suite 4" class="pay-room" data-room="Executive Suite" data-price="120000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Executive Suite</h3>
+    <p>₦120,000 / night</p>
+  </div>
+
+  <!-- Presidential Suite -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/presidential 1.jpeg" alt="Presidential Suite 1" class="pay-room" data-room="Presidential Suite" data-price="150000" />
+        <img src="./images/presidential 2.jpeg" alt="Presidential Suite 2" class="pay-room" data-room="Presidential Suite" data-price="150000" />
+        <img src="./images/presidential 3.jpeg" alt="Presidential Suite 3" class="pay-room" data-room="Presidential Suite" data-price="150000" />
+        <img src="./images/presidential 4.jpeg" alt="Presidential Suite 4" class="pay-room" data-room="Presidential Suite" data-price="150000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Presidential Suite</h3>
+    <p>₦150,000 / night</p>
+  </div>
+
+  <!-- Standard Suite -->
+  <div class="room-card">
+    <div class="room-slider">
+      <button class="slider-btn prev">&#10094;</button>
+      <div class="room-slides">
+        <img src="./images/presidential 1.jpeg" alt="Standard Suite 1" class="pay-room" data-room="Standard Suite" data-price="220000" />
+        <img src="./images/presidential 2.jpeg" alt="Standard Suite 2" class="pay-room" data-room="Standard Suite" data-price="220000" />
+        <img src="./images/presidential 3.jpeg" alt="Standard Suite 3" class="pay-room" data-room="Standard Suite" data-price="220000" />
+        <img src="./images/presidential 4.jpeg" alt="Standard Suite 4" class="pay-room" data-room="Standard Suite" data-price="220000" />
+      </div>
+      <button class="slider-btn next">&#10095;</button>
+    </div>
+    <h3>Standard Suite</h3>
+    <p>₦220,000 / night</p>
+  </div>
+</section>
+
+
+  <section class="services">
+  <h2>Our Premium Services</h2>
+
+  <div class="carousel">
+    <div class="carousel-track">
+      <div class="service-card">
+        <div class="icon">📶</div>
+        <h3>Free WiFi</h3>
+        <p>High-speed internet across all areas.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🍽️</div>
+        <h3>Room Service</h3>
+        <p>24/7 premium dining experience.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🏊</div>
+        <h3>Swimming Pool</h3>
+        <p>Luxury relaxation and comfort.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">💆</div>
+        <h3>Spa & Wellness</h3>
+        <p>Relax and rejuvenate your body.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🚗</div>
+        <h3>Free Parking</h3>
+        <p>Safe and secure parking space.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🏋️</div>
+        <h3>Fitness Center</h3>
+        <p>Modern fully equipped gym.</p>
+      </div>
+    </div>
+
+    <!-- Bottom arrows container -->
+    <div class="carousel-arrows">
+      <button class="nav service-prev">&#10094;</button>
+      <button class="nav service-next">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+<section class="quick-booking">
+  <h2>Book Your Stay Now</h2>
+
+  <form onsubmit="bookNow(event)" class="booking-form">
+    <input type="text" placeholder="Full Name" required>
+    
+    <input type="email" id="email" placeholder="Enter your email" required>
+
+    <select id="room">
+      <option value="45000">Deluxe Room - ₦45,000</option>
+      <option value="70000">Premium Suite - ₦70,000</option>
+      <option value="120000">Executive Suite - ₦120,000</option>
+      <option value="150000">Presidential Suite - ₦150,000</option>
+    </select>
+
+    <button type="submit">Pay & Book Now</button>
+  </form>
+</section>
+
+    <footer>
+      <p>© 2026 Downtown Hotel. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Sticky WhatsApp Button -->
+    <a
+      href="https://wa.me/+2347073502021"
+      target="_blank"
+      class="whatsapp-button"
+    >
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+        alt="WhatsApp"
+      />
+    </a>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
